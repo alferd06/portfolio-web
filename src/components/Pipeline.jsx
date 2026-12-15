@@ -91,7 +91,7 @@ export default function Pipeline() {
     >
       <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 sm:p-6 md:p-gutter-xl">
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-gutter-md mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs sm:gap-gutter-md mb-6">
           <div className="flex items-center gap-gutter-sm">
             <span className="inline-block w-2.5 h-2.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
             <h2 id="pipeline-heading" className="font-label text-label-lg text-on-surface">
@@ -107,7 +107,7 @@ export default function Pipeline() {
         <div
           role="tablist"
           aria-label="Data pipeline stages"
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-gutter-md items-stretch"
+          className="grid grid-cols-1 md:grid-cols-5 gap-gutter-sm md:gap-gutter-md items-stretch"
         >
           {stages.map((stage, index) => {
             const isSelected = stage.name === activeStage.name;
@@ -127,7 +127,7 @@ export default function Pipeline() {
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setSelectedStage(stage.name)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
-                className={`group flex items-center justify-between md:justify-start gap-gutter-sm p-4 rounded-lg border text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change ${
+                className={`group flex items-center justify-start gap-gutter-sm p-3.5 sm:p-4 rounded-lg border text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change ${
                   isSelected
                     ? 'border-primary bg-primary-container text-on-primary-container'
                     : 'border-outline-variant bg-surface text-on-surface hover:border-primary'
@@ -158,12 +158,13 @@ export default function Pipeline() {
 
                 {!isLast && (
                   <span
-                    className={`material-symbols-outlined text-body-md ml-auto hidden md:inline-block shrink-0 ${
+                    className={`material-symbols-outlined text-body-md ml-auto shrink-0 ${
                       isSelected ? 'text-primary' : 'text-on-surface-variant'
                     }`}
                     aria-hidden="true"
                   >
-                    arrow_forward
+                    <span className="md:hidden">arrow_downward</span>
+                    <span className="hidden md:inline">arrow_forward</span>
                   </span>
                 )}
               </button>
@@ -177,7 +178,7 @@ export default function Pipeline() {
           role="tabpanel"
           aria-labelledby={`pipeline-tab-${activeStage.name.toLowerCase()}`}
           tabIndex={0}
-          className="mt-6 bg-surface border border-outline-variant rounded-lg p-5 sm:p-6 flex flex-col gap-gutter-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="mt-6 bg-surface border border-outline-variant rounded-lg p-4 sm:p-6 flex flex-col gap-gutter-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
             <div className="flex items-center gap-gutter-sm">
@@ -193,7 +194,7 @@ export default function Pipeline() {
 
             <a
               href="#projects"
-              className="inline-flex items-center gap-1 px-4 py-2 rounded-full bg-surface-container-lowest border border-outline-variant text-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
+              className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
             >
               <span className="font-label text-label-md">Browse all projects</span>
               <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
@@ -225,25 +226,23 @@ export default function Pipeline() {
                 return (
                   <article
                     key={project.id}
-                    className="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col justify-between gap-gutter-md"
+                    className="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 sm:p-5 flex flex-col justify-between gap-gutter-md"
                   >
                     <div className="flex flex-col gap-gutter-sm">
-                      <div className="flex items-center justify-between gap-gutter-sm">
-                        <div className="flex items-center gap-gutter-sm">
-                          <span className="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
-                            <span
-                              className="material-symbols-outlined text-body-md"
-                              aria-hidden="true"
-                            >
-                              {iconName}
-                            </span>
+                      <div className="flex items-center gap-gutter-sm">
+                        <span className="w-8 h-8 rounded-full bg-primary-container text-primary flex items-center justify-center shrink-0">
+                          <span
+                            className="material-symbols-outlined text-body-md"
+                            aria-hidden="true"
+                          >
+                            {iconName}
                           </span>
-                          {categoryLabel && (
-                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
-                              {categoryLabel}
-                            </span>
-                          )}
-                        </div>
+                        </span>
+                        {categoryLabel && (
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                            {categoryLabel}
+                          </span>
+                        )}
                       </div>
 
                       <h3 className="font-headline text-headline-sm text-on-surface">

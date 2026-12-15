@@ -6,7 +6,7 @@ export default function Footer() {
   const validRoles = filterValidItems(profile.roles);
 
   return (
-    <footer className="max-w-6xl w-full mx-auto px-4 sm:px-6 md:px-page-margin py-8 border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+    <footer className="max-w-6xl w-full mx-auto px-4 sm:px-6 md:px-page-margin py-8 border-t border-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
       <div className="flex flex-wrap items-center gap-gutter-sm font-body text-body-sm text-on-surface-variant">
         {hasName && <span className="text-on-surface font-medium">{profile.name}</span>}
         {hasName && validRoles.length > 0 && <span aria-hidden="true">·</span>}

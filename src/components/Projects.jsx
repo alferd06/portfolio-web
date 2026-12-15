@@ -23,7 +23,7 @@ function ProjectScreenshot({ id, title, icon, featured = false }) {
     return (
       <div
         className={`w-full ${
-          featured ? 'h-60 sm:h-72' : 'h-44'
+          featured ? 'h-52 sm:h-72' : 'h-44'
         } bg-surface-container-low flex flex-col items-center justify-center gap-gutter-sm p-6 text-center text-on-surface-variant`}
       >
         <span className="w-12 h-12 rounded-full bg-surface-container-lowest border border-outline-variant text-primary flex items-center justify-center">
@@ -42,7 +42,7 @@ function ProjectScreenshot({ id, title, icon, featured = false }) {
       alt={`${title} screenshot`}
       loading="lazy"
       onError={() => setImgError(true)}
-      className={`w-full ${featured ? 'h-60 sm:h-72' : 'h-44'} object-cover`}
+      className={`w-full ${featured ? 'h-52 sm:h-72' : 'h-44'} object-cover`}
     />
   );
 }
@@ -63,7 +63,7 @@ function ProjectHighlights({ problem, solution, impact, compact = false }) {
           <dt className="font-label text-label-sm text-on-surface">{item.label}</dt>
           <dd
             className={`font-body ${
-              compact ? 'text-body-sm' : 'text-body-md'
+              compact ? 'text-body-sm' : 'text-body-sm sm:text-body-md'
             } text-on-surface-variant text-pretty`}
           >
             {item.value}
@@ -81,8 +81,8 @@ function FeaturedProjectCard({ project }) {
   const actionLabel = isValidValue(project.linkLabel) ? project.linkLabel : 'GitHub';
 
   return (
-    <article className="mb-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-5 sm:p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center hover:border-primary transition-colors duration-state-change ease-state-change">
-      <div className="lg:col-span-7 rounded-lg overflow-hidden bg-surface-container-low border border-outline-variant">
+    <article className="mb-6 sm:mb-8 bg-surface-container-lowest border border-outline-variant rounded-lg md:rounded-xl p-5 sm:p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg lg:gap-gutter-xl items-center hover:border-primary transition-colors duration-state-change ease-state-change">
+      <div className="lg:col-span-7 rounded-md md:rounded-lg overflow-hidden bg-surface-container-low border border-outline-variant">
         <ProjectScreenshot
           id={project.id}
           title={project.title}
@@ -105,7 +105,9 @@ function FeaturedProjectCard({ project }) {
           )}
         </div>
 
-        <h3 className="font-headline text-headline-md text-on-surface">{project.title}</h3>
+        <h3 className="font-headline text-headline-sm sm:text-headline-md text-on-surface">
+          {project.title}
+        </h3>
 
         <ProjectHighlights
           problem={project.problem}
@@ -278,7 +280,7 @@ export default function Projects() {
       className="max-w-6xl mx-auto px-4 sm:px-6 md:px-page-margin py-section md:py-section-lg border-t border-outline-variant"
     >
       {/* Header & Filter Tabs */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg mb-8 sm:mb-10">
         <div className="flex flex-col gap-gutter-sm">
           <h2
             id="projects-heading"
@@ -294,7 +296,7 @@ export default function Projects() {
         <div
           role="tablist"
           aria-label="Project categories"
-          className="inline-flex flex-wrap items-center gap-gutter-xs p-1.5 bg-surface-container-lowest border border-outline-variant rounded-full self-start md:self-auto"
+          className="grid grid-cols-4 sm:inline-flex items-center gap-gutter-xs p-1.5 bg-surface-container-lowest border border-outline-variant rounded-full w-full sm:w-auto"
         >
           {FILTER_TABS.map((tab, index) => {
             const isSelected = activeFilter === tab.id;
@@ -312,13 +314,13 @@ export default function Projects() {
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setActiveFilter(tab.id)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
-                className={`px-4 sm:px-5 py-2 rounded-full font-label focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change ${
+                className={`px-2 sm:px-5 py-2 rounded-full font-label text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change ${
                   isSelected
                     ? 'bg-primary text-on-primary'
                     : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low'
                 }`}
               >
-                <span className="text-label-lg">{tab.label}</span>
+                <span className="text-label-md sm:text-label-lg">{tab.label}</span>
               </button>
             );
           })}
@@ -344,7 +346,7 @@ export default function Projects() {
             ))}
 
             {regularProjects.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md sm:gap-gutter-lg items-stretch">
                 {regularProjects.map((project) => (
                   <ProjectGridCard key={project.id} project={project} />
                 ))}

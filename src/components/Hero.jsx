@@ -14,11 +14,11 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="max-w-6xl mx-auto px-4 sm:px-6 md:px-page-margin pt-10 md:pt-16 pb-10 md:pb-14"
+      className="max-w-6xl mx-auto px-4 sm:px-6 md:px-page-margin pt-8 sm:pt-10 md:pt-16 pb-10 md:pb-14"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         {/* Left column: roles, heading, intro, actions */}
-        <div className="lg:col-span-8 flex flex-col gap-gutter-lg">
+        <div className="lg:col-span-8 flex flex-col gap-gutter-md sm:gap-gutter-lg">
           {validRoles.length > 0 && (
             <div className="flex flex-wrap items-center gap-gutter-sm" role="list" aria-label="Roles">
               {validRoles.map((role, index) => (
@@ -47,15 +47,15 @@ export default function Hero() {
           )}
 
           {hasIntro && (
-            <p className="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+            <p className="font-body text-body-md sm:text-body-lg text-on-surface-variant text-pretty max-w-prose">
               {profile.intro}
             </p>
           )}
 
-          <div className="flex flex-wrap items-center gap-gutter-md pt-2">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-gutter-sm sm:gap-gutter-md pt-1 sm:pt-2">
             <a
               href="#projects"
-              className="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-full bg-primary text-on-primary font-label hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-full bg-primary text-on-primary font-label hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change"
             >
               <span className="text-label-lg">View projects</span>
               <span className="material-symbols-outlined text-body-md" aria-hidden="true">
@@ -67,7 +67,7 @@ export default function Hero() {
               <a
                 href={profile.cv}
                 download
-                className="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-full bg-surface-container-lowest text-on-surface border border-outline-variant font-label hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
               >
                 <span className="material-symbols-outlined text-body-md text-primary" aria-hidden="true">
                   download
@@ -80,8 +80,8 @@ export default function Hero() {
 
         {/* Right column: profile photo */}
         {hasPhoto && (
-          <div className="lg:col-span-4 flex justify-start lg:justify-end">
-            <div className="w-full max-w-xs sm:max-w-sm bg-surface-container-lowest border border-outline-variant rounded-xl p-3 shadow-sm">
+          <div className="lg:col-span-4 flex justify-center lg:justify-end">
+            <div className="w-full max-w-sm bg-surface-container-lowest border border-outline-variant rounded-xl p-3 shadow-sm">
               <div className="aspect-[4/5] w-full rounded-lg overflow-hidden bg-surface-container-low border border-outline-variant flex items-center justify-center">
                 {!photoError ? (
                   <img
