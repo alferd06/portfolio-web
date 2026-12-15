@@ -1,6 +1,8 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Pipeline from './components/Pipeline';
+import Experience from './components/Experience';
+import Projects from './components/Projects';
 
 export default function App() {
   return (
@@ -20,9 +22,10 @@ export default function App() {
           <Pipeline />
         </div>
 
-        {/* Section anchors for Stage 3–4 */}
-        <div id="experience" />
-        <div id="projects" />
+        <Experience />
+        <Projects />
+
+        {/* Section anchors for Stage 4 */}
         <div id="skills" />
         <div id="contact" />
       </main>
