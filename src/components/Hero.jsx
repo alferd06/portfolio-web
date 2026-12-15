@@ -14,13 +14,31 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="max-w-6xl mx-auto px-4 sm:px-6 md:px-page-margin pt-8 sm:pt-10 md:pt-16 pb-10 md:pb-14"
+      className="max-w-6xl mx-auto px-4 sm:px-6 md:px-page-margin pt-10 sm:pt-12 md:pt-16 pb-10 md:pb-14"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-        {/* Left column: roles, heading, intro, actions */}
-        <div className="lg:col-span-8 flex flex-col gap-gutter-md sm:gap-gutter-lg">
+      <div
+        className={
+          hasPhoto
+            ? 'grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center'
+            : 'max-w-3xl mx-auto flex flex-col items-center text-center'
+        }
+      >
+        {/* Content column */}
+        <div
+          className={
+            hasPhoto
+              ? 'lg:col-span-8 flex flex-col gap-gutter-md sm:gap-gutter-lg'
+              : 'w-full flex flex-col items-center gap-gutter-md sm:gap-gutter-lg'
+          }
+        >
           {validRoles.length > 0 && (
-            <div className="flex flex-wrap items-center gap-gutter-sm" role="list" aria-label="Roles">
+            <div
+              className={`flex flex-wrap items-center gap-gutter-sm ${
+                hasPhoto ? 'justify-start' : 'justify-center'
+              }`}
+              role="list"
+              aria-label="Roles"
+            >
               {validRoles.map((role, index) => (
                 <span
                   key={role}
@@ -47,12 +65,20 @@ export default function Hero() {
           )}
 
           {hasIntro && (
-            <p className="font-body text-body-md sm:text-body-lg text-on-surface-variant text-pretty max-w-prose">
+            <p
+              className={`font-body text-body-md sm:text-body-lg text-on-surface-variant text-pretty ${
+                hasPhoto ? 'max-w-prose' : 'max-w-2xl'
+              }`}
+            >
               {profile.intro}
             </p>
           )}
 
-          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-gutter-sm sm:gap-gutter-md pt-1 sm:pt-2">
+          <div
+            className={`flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-gutter-sm sm:gap-gutter-md w-full sm:w-auto pt-1 sm:pt-2 ${
+              hasPhoto ? 'sm:justify-start' : 'sm:justify-center'
+            }`}
+          >
             <a
               href="#projects"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-full bg-primary text-on-primary font-label hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change"
@@ -78,7 +104,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right column: profile photo */}
+        {/* Optional profile photo column (hidden when profile.photo is empty) */}
         {hasPhoto && (
           <div className="lg:col-span-4 flex justify-center lg:justify-end">
             <div className="w-full max-w-sm bg-surface-container-lowest border border-outline-variant rounded-xl p-3 shadow-sm">

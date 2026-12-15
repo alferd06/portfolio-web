@@ -4,7 +4,7 @@ export const profile = {
   roles: ['Data Engineer', 'Fullstack Developer', 'Mobile Developer'],
   intro:
     'Computer Science student building data pipelines, web platforms, and mobile apps.',
-  photo: '/photo.jpg',
+  photo: '',
   cv: '/cv.pdf',
 };
 
