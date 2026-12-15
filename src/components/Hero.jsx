@@ -14,7 +14,7 @@ export default function Hero() {
   return (
     <section
       aria-labelledby="hero-heading"
-      className="max-w-6xl mx-auto px-4 sm:px-6 md:px-page-margin pt-10 md:pt-16 pb-section md:pb-section-lg"
+      className="max-w-6xl mx-auto px-4 sm:px-6 md:px-page-margin pt-10 md:pt-16 pb-10 md:pb-14"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         {/* Left column: roles, heading, intro, actions */}

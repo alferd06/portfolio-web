@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import Pipeline from './components/Pipeline';
 
 export default function App() {
   return (
@@ -16,10 +17,10 @@ export default function App() {
       <main id="main-content" className="flex-1">
         <div id="top">
           <Hero />
+          <Pipeline />
         </div>
 
-        {/* Section anchors for Stage 2–4 */}
-        <div id="pipeline" />
+        {/* Section anchors for Stage 3–4 */}
         <div id="experience" />
         <div id="projects" />
         <div id="skills" />
