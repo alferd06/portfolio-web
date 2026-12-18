@@ -5,6 +5,7 @@ export const projects = [
     title: 'Cinema Ticket Booking App',
     icon: 'movie',
     category: 'mobile',
+    image: '',
     problem:
       'Exam task: a Flutter movie ticket booking flow using only setState and Navigator arguments.',
     solution:
@@ -19,6 +20,7 @@ export const projects = [
     title: 'Student Directory App',
     icon: 'school',
     category: 'mobile',
+    image: '',
     problem:
       'Midterm task: keep a student list in sync across three Flutter pages without external state-management packages.',
     solution:
@@ -33,6 +35,7 @@ export const projects = [
     title: 'DiViLab Health Monitoring App',
     icon: 'monitor_heart',
     category: 'mobile',
+    image: '',
     problem:
       'Timed technical test: rebuild a health-monitoring app in Flutter from a given mockup, with a local SQLite database and an external API.',
     solution:
@@ -48,6 +51,7 @@ export const projects = [
     title: 'GDP vs. Public Health Indicators',
     icon: 'monitoring',
     category: 'data',
+    image: '',
     problem:
       'Do GDP per capita and health spending explain life expectancy and infant mortality across countries (2013-2023)?',
     solution:
@@ -62,6 +66,7 @@ export const projects = [
     title: 'Soil-Based Crop Recommendation',
     icon: 'grass',
     category: 'data',
+    image: '',
     problem:
       'Which crop suits a given soil and climate? A small exercise using N, P, K, temperature, humidity, and rainfall.',
     solution:
@@ -76,6 +81,7 @@ export const projects = [
     title: 'Multi-Crop Yield Prediction',
     icon: 'agriculture',
     category: 'data',
+    image: 'https://idjytpueasxiqoemicuw.supabase.co/storage/v1/object/public/portfolio-project-img/ga_convergence.png',
     problem:
       'Yield models are usually tested on one crop in one country. Does XGBoost hold up across 101 countries and 10 crops?',
     solution:
@@ -91,6 +97,7 @@ export const projects = [
     title: 'Plant Recognition System',
     icon: 'camera',
     category: 'data',
+    image: 'https://idjytpueasxiqoemicuw.supabase.co/storage/v1/object/public/portfolio-project-img/plant-classifier.png',
     problem:
       'Seedlings of chili, tomato, and similar crops are hard for beginners to tell apart from weeds like nutsedge.',
     solution:
@@ -105,6 +112,7 @@ export const projects = [
     title: 'Gadai Gen Z Admin',
     icon: 'storefront',
     category: 'fullstack',
+    image: '',
     problem:
       'A pawn business needed to turn item assessments into invoices and keep track of its transactions.',
     solution:
@@ -119,20 +127,23 @@ export const projects = [
     title: 'Gadai Gen Z Landing Page',
     icon: 'web',
     category: 'fullstack',
+    image: 'https://idjytpueasxiqoemicuw.supabase.co/storage/v1/object/public/portfolio-project-img/gadaigenz.site_.png',
     problem:
       'Customers needed a clear explanation of how the pawn process and fees work before getting in touch.',
     solution:
       'Public landing page, designed with Google Stitch, that explains the flow and points visitors to WhatsApp and Instagram.',
     impact:
       'First phase of the public web plan, ahead of moving the chat-based process online.',
-    stack: ['Google Stitch', 'React', 'Next.js'], // TODO: check the final stack
-    githubUrl: '', // TODO: add link if public
+    stack: ['React', 'Next.js', 'Google Stitch'], // TODO: check the final stack
+    githubUrl: 'https://gadaigenz.site', // TODO: add link if public
+    linkLabel: 'Go to site',
   },
   {
     id: 9,
     title: 'Backlogify',
     icon: 'sports_esports',
     category: 'fullstack',
+    image: '',
     problem:
       'Players keep buying games while their backlog is still unplayed.',
     solution:
@@ -140,6 +151,6 @@ export const projects = [
     impact:
       'Semester team project that turns a game library into buy-or-wait guidance.',
     stack: ['Python', 'Streamlit', 'Supabase'],
-    githubUrl: '', // TODO: add repository link
+    githubUrl: 'https://github.com/Levanttt/Backlogify.git', // TODO: add repository link
   },
 ];

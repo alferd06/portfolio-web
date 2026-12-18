@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { projects } from '../data/projects';
 import { filterValidItems, isValidValue } from '../utils/sanitize';
 
@@ -15,9 +15,14 @@ function formatCategoryLabel(category) {
   return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
 }
 
-function ProjectScreenshot({ id, title, icon, featured = false }) {
+function ProjectScreenshot({ id, title, icon, image, featured = false }) {
+  const imageSrc = isValidValue(image) ? image.trim() : `/projects/${id}.png`;
   const [imgError, setImgError] = useState(false);
   const iconName = isValidValue(icon) ? icon : 'folder';
+
+  useEffect(() => {
+    setImgError(false);
+  }, [imageSrc]);
 
   if (imgError) {
     return (
@@ -38,7 +43,7 @@ function ProjectScreenshot({ id, title, icon, featured = false }) {
 
   return (
     <img
-      src={`/projects/${id}.png`}
+      src={imageSrc}
       alt={`${title} screenshot`}
       loading="lazy"
       onError={() => setImgError(true)}
@@ -87,6 +92,7 @@ function FeaturedProjectCard({ project }) {
           id={project.id}
           title={project.title}
           icon={project.icon}
+          image={project.image}
           featured
         />
       </div>
@@ -158,7 +164,12 @@ function ProjectGridCard({ project }) {
   return (
     <article className="h-full bg-surface-container-lowest border border-outline-variant rounded-lg p-5 sm:p-gutter-lg flex flex-col gap-gutter-md hover:border-primary transition-colors duration-state-change ease-state-change">
       <div className="w-full rounded-md overflow-hidden bg-surface-container-low border border-outline-variant">
-        <ProjectScreenshot id={project.id} title={project.title} icon={project.icon} />
+        <ProjectScreenshot
+          id={project.id}
+          title={project.title}
+          icon={project.icon}
+          image={project.image}
+        />
       </div>
 
       <div className="flex items-center justify-between gap-gutter-sm">
