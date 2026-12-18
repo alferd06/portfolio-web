@@ -24,8 +24,8 @@ export default function App() {
           <Hero />
         </div>
 
-        <Experience />
         <Projects />
+        <Experience />
         <Skills />
         <Contact />
       </main>
