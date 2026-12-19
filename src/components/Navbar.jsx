@@ -70,12 +70,12 @@ export default function Navbar() {
           <div className="flex items-center gap-gutter-sm shrink-0">
             <a
               href="#contact"
-              className="inline-flex items-center justify-center gap-1.5 sm:gap-gutter-sm px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-primary text-on-primary font-label hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change"
+              className="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded-full bg-primary text-on-primary font-label hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change"
             >
               <span className="material-symbols-outlined text-body-md" aria-hidden="true">
                 mail
               </span>
-              <span className="text-label-md sm:text-label-lg">Contact</span>
+              <span className="text-label-lg">Contact</span>
             </a>
 
             <button
@@ -98,16 +98,19 @@ export default function Navbar() {
           <nav
             id="mobile-navigation"
             aria-label="Mobile navigation"
-            className="md:hidden mt-2 bg-surface-container-lowest border border-outline-variant rounded-lg p-3 shadow-sm flex flex-col gap-gutter-xs"
+            className="md:hidden mt-2 bg-surface-container-lowest border border-outline-variant rounded-lg p-2.5 shadow-sm flex flex-col gap-1"
           >
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="px-4 py-2.5 rounded-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change"
+                className="min-h-[44px] px-4 py-2.5 rounded-md flex items-center justify-between text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change"
               >
                 <span className="font-label text-label-lg">{item.label}</span>
+                <span className="material-symbols-outlined text-body-md text-outline" aria-hidden="true">
+                  chevron_right
+                </span>
               </a>
             ))}
           </nav>

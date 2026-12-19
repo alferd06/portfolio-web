@@ -83,7 +83,7 @@ export default function Contact() {
       aria-labelledby="contact-heading"
       className="max-w-6xl mx-auto px-4 sm:px-6 md:px-page-margin py-section md:py-section-lg border-t border-outline-variant"
     >
-      <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 sm:p-6 md:p-gutter-xl flex flex-col gap-gutter-lg sm:gap-gutter-xl">
+      <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 sm:p-6 md:p-gutter-xl flex flex-col gap-gutter-md sm:gap-gutter-xl min-w-0">
         <div className="flex flex-col gap-gutter-sm max-w-2xl">
           <h2
             id="contact-heading"
@@ -108,10 +108,10 @@ export default function Contact() {
                 {...(item.external
                   ? { target: '_blank', rel: 'noopener noreferrer' }
                   : {})}
-                className="bg-surface border border-outline-variant rounded-lg p-4 sm:p-gutter-lg flex items-center gap-gutter-md hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change min-w-0"
+                className="bg-surface border border-outline-variant rounded-lg p-3.5 sm:p-gutter-lg flex items-center gap-3 sm:gap-gutter-md hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change min-w-0"
               >
                 <span
-                  className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 ${
+                  className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center shrink-0 ${
                     isAccent
                       ? 'bg-accent-container text-on-accent-container'
                       : 'bg-primary-container text-primary'
@@ -130,6 +130,13 @@ export default function Contact() {
                     {item.subtitle}
                   </span>
                 </div>
+
+                <span
+                  className="material-symbols-outlined text-body-md text-outline shrink-0 sm:hidden"
+                  aria-hidden="true"
+                >
+                  chevron_right
+                </span>
               </a>
             );
           })}

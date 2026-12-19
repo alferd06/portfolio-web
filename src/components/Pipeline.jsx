@@ -89,9 +89,9 @@ export default function Pipeline() {
       aria-labelledby="pipeline-heading"
       className="max-w-6xl mx-auto px-4 sm:px-6 md:px-page-margin pb-section md:pb-section-lg"
     >
-      <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-5 sm:p-6 md:p-gutter-xl">
+      <div className="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 sm:p-6 md:p-gutter-xl min-w-0">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs sm:gap-gutter-md mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs sm:gap-gutter-md mb-4 md:mb-6">
           <div className="flex items-center gap-gutter-sm">
             <span className="inline-block w-2.5 h-2.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
             <h2 id="pipeline-heading" className="font-label text-label-lg text-on-surface">
@@ -99,15 +99,16 @@ export default function Pipeline() {
             </h2>
           </div>
           <p className="font-body text-body-sm text-on-surface-variant">
-            Select a stage to inspect related projects
+            <span className="md:hidden">Swipe &amp; tap a stage to inspect projects</span>
+            <span className="hidden md:inline">Select a stage to inspect related projects</span>
           </p>
         </div>
 
-        {/* Pipeline Stages Row */}
+        {/* Stages: horizontal swipeable pills on mobile, 5-column row on desktop */}
         <div
           role="tablist"
           aria-label="Data pipeline stages"
-          className="grid grid-cols-1 md:grid-cols-5 gap-gutter-sm md:gap-gutter-md items-stretch"
+          className="flex md:grid md:grid-cols-5 gap-2 md:gap-gutter-md overflow-x-auto md:overflow-visible pb-1 md:pb-0 snap-x snap-mandatory no-scrollbar items-stretch"
         >
           {stages.map((stage, index) => {
             const isSelected = stage.name === activeStage.name;
@@ -127,44 +128,48 @@ export default function Pipeline() {
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setSelectedStage(stage.name)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
-                className={`group flex items-center justify-start gap-gutter-sm p-3.5 sm:p-4 rounded-lg border text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change ${
+                className={`group shrink-0 snap-start md:shrink flex items-center justify-start gap-2 md:gap-gutter-sm px-3.5 py-2.5 md:p-4 rounded-full md:rounded-lg border text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change ${
                   isSelected
                     ? 'border-primary bg-primary-container text-on-primary-container'
                     : 'border-outline-variant bg-surface text-on-surface hover:border-primary'
                 }`}
               >
                 <span
-                  className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change ${
+                  className={`w-7 h-7 md:w-9 md:h-9 rounded-full flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change ${
                     isSelected
                       ? 'bg-primary text-on-primary'
                       : 'bg-surface-container-lowest border border-outline-variant text-on-surface-variant'
                   }`}
                 >
-                  <span className="material-symbols-outlined text-body-lg" aria-hidden="true">
+                  <span className="material-symbols-outlined text-body-md md:text-body-lg" aria-hidden="true">
                     {stage.icon}
                   </span>
                 </span>
 
-                <div className="flex flex-col min-w-0">
+                <div className="flex flex-row md:flex-col items-center md:items-start gap-1.5 md:gap-0 min-w-0">
                   <span
-                    className={`font-label text-label-sm ${
+                    className={`font-label text-label-sm whitespace-nowrap ${
                       isSelected ? 'text-primary' : 'text-on-surface-variant'
                     }`}
                   >
-                    {isSelected ? `${stage.stepNumber} · Active` : stage.stepNumber}
+                    <span className="md:hidden">{stage.stepNumber}</span>
+                    <span className="hidden md:inline">
+                      {isSelected ? `${stage.stepNumber} · Active` : stage.stepNumber}
+                    </span>
                   </span>
-                  <span className="font-title text-title-md truncate">{stage.name}</span>
+                  <span className="font-title text-label-lg md:text-title-md whitespace-nowrap md:truncate">
+                    {stage.name}
+                  </span>
                 </div>
 
                 {!isLast && (
                   <span
-                    className={`material-symbols-outlined text-body-md ml-auto shrink-0 ${
+                    className={`material-symbols-outlined text-body-md ml-auto hidden md:inline-block shrink-0 ${
                       isSelected ? 'text-primary' : 'text-on-surface-variant'
                     }`}
                     aria-hidden="true"
                   >
-                    <span className="md:hidden">arrow_downward</span>
-                    <span className="hidden md:inline">arrow_forward</span>
+                    arrow_forward
                   </span>
                 )}
               </button>
@@ -178,7 +183,7 @@ export default function Pipeline() {
           role="tabpanel"
           aria-labelledby={`pipeline-tab-${activeStage.name.toLowerCase()}`}
           tabIndex={0}
-          className="mt-6 bg-surface border border-outline-variant rounded-lg p-4 sm:p-6 flex flex-col gap-gutter-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="mt-4 md:mt-6 bg-surface border border-outline-variant rounded-lg p-4 sm:p-6 flex flex-col gap-gutter-md md:gap-gutter-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary min-w-0"
         >
           <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
             <div className="flex items-center gap-gutter-sm">
@@ -196,7 +201,7 @@ export default function Pipeline() {
               href="#projects"
               className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-surface-container-lowest border border-outline-variant text-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change"
             >
-              <span className="font-label text-label-md">Browse all projects</span>
+              <span className="font-label text-label-md">Browse all</span>
               <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
                 arrow_downward
               </span>
@@ -207,7 +212,7 @@ export default function Pipeline() {
             <div
               className={`grid grid-cols-1 ${
                 activeStage.projects.length > 1 ? 'md:grid-cols-2' : ''
-              } gap-gutter-md items-stretch`}
+              } gap-gutter-sm md:gap-gutter-md items-stretch`}
             >
               {activeStage.projects.map((project) => {
                 const validStack = filterValidItems(project.stack);
@@ -226,7 +231,7 @@ export default function Pipeline() {
                 return (
                   <article
                     key={project.id}
-                    className="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 sm:p-5 flex flex-col justify-between gap-gutter-md"
+                    className="bg-surface-container-lowest border border-outline-variant rounded-lg p-4 sm:p-5 flex flex-col justify-between gap-gutter-md min-w-0"
                   >
                     <div className="flex flex-col gap-gutter-sm">
                       <div className="flex items-center gap-gutter-sm">
