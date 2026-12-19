@@ -5,7 +5,7 @@ export const projects = [
     title: 'Cinema Ticket Booking App',
     icon: 'movie',
     category: 'mobile',
-    image: '',
+    image: 'https://idjytpueasxiqoemicuw.supabase.co/storage/v1/object/public/portfolio-project-img/cinego_portfolio_showcase.jpeg',
     problem:
       'Exam task: a Flutter movie ticket booking flow using only setState and Navigator arguments.',
     solution:
@@ -20,7 +20,7 @@ export const projects = [
     title: 'Student Directory App',
     icon: 'school',
     category: 'mobile',
-    image: '',
+    image: 'https://idjytpueasxiqoemicuw.supabase.co/storage/v1/object/public/portfolio-project-img/student_directory_app_portfolio_showcase.jpeg',
     problem:
       'Midterm task: keep a student list in sync across three Flutter pages without external state-management packages.',
     solution:
@@ -35,7 +35,7 @@ export const projects = [
     title: 'DiViLab Health Monitoring App',
     icon: 'monitor_heart',
     category: 'mobile',
-    image: '',
+    image: 'https://idjytpueasxiqoemicuw.supabase.co/storage/v1/object/public/portfolio-project-img/divilab_portfolio_showcase.jpeg',
     problem:
       'Timed technical test: rebuild a health-monitoring app in Flutter from a given mockup, with a local SQLite database and an external API.',
     solution:
@@ -51,7 +51,7 @@ export const projects = [
     title: 'GDP vs. Public Health Indicators',
     icon: 'monitoring',
     category: 'data',
-    image: '',
+    image: 'https://idjytpueasxiqoemicuw.supabase.co/storage/v1/object/public/portfolio-project-img/BQ1.png',
     problem:
       'Do GDP per capita and health spending explain life expectancy and infant mortality across countries (2013-2023)?',
     solution:
@@ -66,7 +66,7 @@ export const projects = [
     title: 'Soil-Based Crop Recommendation',
     icon: 'grass',
     category: 'data',
-    image: '',
+    image: 'https://idjytpueasxiqoemicuw.supabase.co/storage/v1/object/public/portfolio-project-img/crop-recommendation.png',
     problem:
       'Which crop suits a given soil and climate? A small exercise using N, P, K, temperature, humidity, and rainfall.',
     solution:
@@ -112,7 +112,7 @@ export const projects = [
     title: 'Gadai Gen Z Admin',
     icon: 'storefront',
     category: 'fullstack',
-    image: '',
+    image: 'https://idjytpueasxiqoemicuw.supabase.co/storage/v1/object/public/portfolio-project-img/gadai_gen_z_admin_portfolio_showcase.jpeg',
     problem:
       'A pawn business needed to turn item assessments into invoices and keep track of its transactions.',
     solution:
@@ -143,7 +143,7 @@ export const projects = [
     title: 'Backlogify',
     icon: 'sports_esports',
     category: 'fullstack',
-    image: '',
+    image: 'https://idjytpueasxiqoemicuw.supabase.co/storage/v1/object/public/portfolio-project-img/backlogify_portfolio_showcase.jpeg',
     problem:
       'Players keep buying games while their backlog is still unplayed.',
     solution:
